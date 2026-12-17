@@ -1,0 +1,8 @@
+{
+  "name": "flatsmith",
+  "private": true,
+  "description": "Static build of the Flatsmith web UI, including the WebAssembly nesting engine.",
+  "scripts": {
+    "build": "mkdir -p dist && cp -r public/. dist/"
+  }
+}

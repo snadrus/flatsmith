@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="140mm" viewBox="0 0 180 140">
+  <polygon points="0,0 180,0 0,140" fill="none" stroke="#222"/>
+  <circle cx="46" cy="32" r="9" fill="none" stroke="#222"/>
+</svg>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flatsmith — sheet nesting and CAM</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2312160e' width='32' height='32'/%3E%3Cpath d='M6 22 L16 8 L26 22 Z' fill='none' stroke='%23d6ff3c' stroke-width='2'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23d6ff3c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="shell">
+    <header id="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>Flatsmith</strong>
+          <span>Nest · laser · plasma · turret punch</span>
+        </div>
+      </div>
+      <p id="status">Loading parts…</p>
+    </header>
+
+    <aside id="side">
+      <div id="scroller">
+      <section class="block grow">
+        <div class="block-head">
+          <h2>Parts</h2>
+          <label class="file">
+            Add DXF / SVG
+            <input id="file" type="file" accept=".dxf,.svg,image/svg+xml" multiple>
+          </label>
+        </div>
+        <ul id="parts"></ul>
+      </section>
+
+      <section class="block">
+        <h2>Sheet</h2>
+        <div class="grid2">
+          <label>Width mm<input id="sheetW" type="number" min="10" max="20000" step="1" value="1000"></label>
+          <label>Height mm<input id="sheetH" type="number" min="10" max="20000" step="1" value="600"></label>
+          <label>Margin mm<input id="margin" type="number" min="0" max="200" step="0.5" value="6"></label>
+          <label>Spacing mm<input id="spacing" type="number" min="0" max="50" step="0.5" value="3"></label>
+        </div>
+        <label class="stack">Rotation
+          <select id="rotation">
+            <option value="free">Free — 0° / 90° / 180° / 270°</option>
+            <option value="grain">Grain — 0° / 180°</option>
+            <option value="lock">Locked — 0°</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>Machine</h2>
+        <div class="modes" role="radiogroup" aria-label="Machine">
+          <button type="button" data-machine="laser" class="on">Laser</button>
+          <button type="button" data-machine="plasma">Plasma</button>
+          <button type="button" data-machine="punch">Turret punch</button>
+        </div>
+        <div class="grid2">
+          <label>Kerf mm<input id="kerf" type="number" min="0" max="20" step="0.05" value="0.2"></label>
+          <label>Lead-in mm<input id="leadIn" type="number" min="0.5" max="25" step="0.5" value="4"></label>
+          <label>Lead-out mm<input id="leadOut" type="number" min="0" max="25" step="0.5" value="2"></label>
+          <label>Micro-tabs<input id="tabCount" type="number" min="0" max="12" step="1" value="2"></label>
+          <label>Tab width mm<input id="tabWidth" type="number" min="0" max="20" step="0.5" value="2"></label>
+        </div>
+        <label class="check"><input id="commonLine" type="checkbox" checked> Common-line cuts</label>
+      </section>
+      </div>
+      <div id="dock">
+        <div class="checks">
+          <label class="check"><input id="showKerf" type="checkbox"> Kerf band</label>
+          <label class="check"><input id="showLeads" type="checkbox" checked> Lead-ins</label>
+          <label class="check"><input id="showPath" type="checkbox"> Cut path</label>
+          <label class="check"><input id="showHits" type="checkbox"> Punch hits</label>
+          <label class="check"><input id="showRemnant" type="checkbox" checked> Remnant</label>
+        </div>
+        <button type="button" id="run" class="run">Run Nest</button>
+      </div>
+    </aside>
+
+    <section id="stage">
+      <canvas id="view" aria-label="Nest canvas"></canvas>
+      <div id="banner" hidden></div>
+      <div id="hud"></div>
+      <div id="tools">
+        <button type="button" id="zoomIn" title="Zoom in">+</button>
+        <button type="button" id="zoomOut" title="Zoom out">−</button>
+        <button type="button" id="fit" title="Fit sheet">Fit</button>
+        <button type="button" id="play" title="Play cut order">Play</button>
+        <label>Speed<input id="speed" type="range" min="400" max="12000" step="100" value="2800"></label>
+      </div>
+    </section>
+
+    <aside id="code">
+      <div class="block-head">
+        <h2>Program</h2>
+        <div class="exports">
+          <button type="button" id="saveGc" disabled>G-code</button>
+          <button type="button" id="saveDxf" disabled>DXF nest</button>
+        </div>
+      </div>
+      <pre id="gcode">Run a nest to post a program.</pre>
+    </aside>
+
+    <footer id="tele">
+      <div><span>Utilization</span><strong id="tUtil">—</strong><i id="bar"></i></div>
+      <div><span>Sheets</span><strong id="tSheets">—</strong></div>
+      <div><span id="tCutLabel">Cut length</span><strong id="tCut">—</strong></div>
+      <div><span id="tPierceLabel">Pierces</span><strong id="tPierce">—</strong></div>
+      <div><span>Cycle</span><strong id="tCycle">—</strong></div>
+      <div><span>Remnant</span><strong id="tRem">—</strong></div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
